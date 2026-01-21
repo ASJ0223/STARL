@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STARL로 경험 정리하기</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e0f2fe; /* 연한 파란색 배경 */
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+    <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-xl p-6 sm:p-10">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-blue-700 mb-2">STARL로 경험 정리하기</h1>
+            <p class="text-blue-500 text-lg">경험을 체계적으로 정리하고, 자기소개서용 프롬프트와 정교한 엑셀 파일을 만드세요.</p>
+        </header>
+
+        <div class="mb-8 p-6 bg-blue-100 rounded-lg">
+            <h2 class="text-2xl font-semibold text-blue-800 mb-4">STARL 기법 안내</h2>
+            <ul class="space-y-4 text-gray-700">
+                <li>
+                    <strong class="text-blue-600">Situation (상황):</strong>
+                    <p>어떤 일이 있었는지 구체적인 배경을 설명합니다.</p>
+                </li>
+                <li>
+                    <strong class="text-blue-600">Task (과제):</strong>
+                    <p>그 상황에서 당신에게 주어진 구체적인 목표나 임무가 무엇이었는지 설명합니다.</p>
+                </li>
+                <li>
+                    <strong class="text-blue-600">Action (행동):</strong>
+                    <p>목표를 달성하기 위해 당신이 실제로 어떤 행동을 했는지 설명합니다.</p>
+                </li>
+                <li>
+                    <strong class="text-blue-600">Result (결과):</strong>
+                    <p>당신의 행동으로 인해 어떤 결과가 나타났는지 설명합니다.</p>
+                </li>
+                <li>
+                    <strong class="text-blue-600">Learning (배움):</strong>
+                    <p>그 경험을 통해 무엇을 배우고 성장했는지, 그리고 앞으로 어떻게 적용할 것인지를 설명합니다.</p>
+                </li>
+            </ul>
+        </div>
+
+        <form id="starl-form" class="space-y-8">
+            <div class="p-6 bg-blue-50 rounded-xl border border-blue-200">
+                <label for="targetJob" class="block text-lg font-bold text-blue-800 mb-2">0. 희망하시는 직무를 입력해주세요.</label>
+                <div class="flex gap-2">
+                    <input type="text" id="targetJob" name="targetJob" class="flex-grow p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500" placeholder="예: 인사관리, 데이터 분석 등">
+                    <button type="button" onclick="document.getElementById('targetJob').value='미정'" class="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 transition">미정</button>
+                </div>
+            </div>
+
+            <div class="p-6 bg-gray-50 rounded-xl border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">기본 정보</h2>
+
+                <div class="mb-6">
+                    <label for="activityName" class="block text-lg font-medium text-gray-700 mb-2">1. 작성하고자 하는 활동의 정확한 명칭을 적어주세요.</label>
+                    <input type="text" id="activityName" name="activityName" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="예: 2023년 여름방학 인공지능 프로젝트">
+                </div>
+
+                <div class="mb-6">
+                    <label for="activityPeriod" class="block text-lg font-medium text-gray-700 mb-2">2. 활동 시기 (YYYY.MM.DD~YYYY.MM.DD 형식 권장)</label>
+                    <input type="text" id="activityPeriod" name="activityPeriod" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="예: 2023.03.01~2023.06.30">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-lg font-medium text-gray-700 mb-2">3. 활동 경험 유형 (복수 선택 가능)</label>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="font-semibold text-gray-800 mb-2">학업 관련 경험</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="전공 수업 프로젝트" class="mr-2 rounded text-blue-600"> 전공 수업 프로젝트</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="졸업논문" class="mr-2 rounded text-blue-600"> 졸업논문</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="학회 참여" class="mr-2 rounded text-blue-600"> 학회 참여</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="스터디 그룹" class="mr-2 rounded text-blue-600"> 스터디 그룹</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="학술대회" class="mr-2 rounded text-blue-600"> 학술대회</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="연구 활동" class="mr-2 rounded text-blue-600"> 연구 활동</label>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800 mb-2">대외활동 경험</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="공모전" class="mr-2 rounded text-blue-600"> 공모전</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="서포터즈" class="mr-2 rounded text-blue-600"> 서포터즈</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="기자단" class="mr-2 rounded text-blue-600"> 기자단</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="봉사활동" class="mr-2 rounded text-blue-600"> 봉사활동</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="해외연수" class="mr-2 rounded text-blue-600"> 해외연수</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="멘토링 프로그램" class="mr-2 rounded text-blue-600"> 멘토링 프로그램</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="창업 동아리" class="mr-2 rounded text-blue-600"> 창업 동아리</label>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800 mb-2">교내활동 경험</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="동아리" class="mr-2 rounded text-blue-600"> 동아리</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="학생회" class="mr-2 rounded text-blue-600"> 학생회</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="홍보대사" class="mr-2 rounded text-blue-600"> 홍보대사</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="교내 멘토링" class="mr-2 rounded text-blue-600"> 교내 멘토링</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="교내 행사 기획" class="mr-2 rounded text-blue-600"> 교내 행사 기획</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="학보사 활동" class="mr-2 rounded text-blue-600"> 학보사 활동</label>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800 mb-2">근무/인턴 경험</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="아르바이트" class="mr-2 rounded text-blue-600"> 아르바이트</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="인턴십" class="mr-2 rounded text-blue-600"> 인턴십</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="현장실습" class="mr-2 rounded text-blue-600"> 현장실습</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="계약직" class="mr-2 rounded text-blue-600"> 계약직</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="프리랜서" class="mr-2 rounded text-blue-600"> 프리랜서</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="직장체험" class="mr-2 rounded text-blue-600"> 직장체험</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="직장 경력" class="mr-2 rounded text-blue-600"> 직장 경력</label>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800 mb-2">개인 프로젝트 경험</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="개인 연구" class="mr-2 rounded text-blue-600"> 개인 연구</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="창업 준비" class="mr-2 rounded text-blue-600"> 창업 준비</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="포트폴리오 제작" class="mr-2 rounded text-blue-600"> 포트폴리오 제작</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="자격증 취득" class="mr-2 rounded text-blue-600"> 자격증 취득</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="온라인 활동" class="mr-2 rounded text-blue-600"> 온라인 활동</label>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800 mb-2">생활 경험</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="여행" class="mr-2 rounded text-blue-600"> 여행</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="취미활동" class="mr-2 rounded text-blue-600"> 취미활동</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="가족 돌봄" class="mr-2 rounded text-blue-600"> 가족 돌봄</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="개인적 문제 해결" class="mr-2 rounded text-blue-600"> 개인적 문제 해결</label>
+                                <label class="flex items-center"><input type="checkbox" name="activityType" value="인간관계 개선" class="mr-2 rounded text-blue-600"> 인간관계 개선</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-lg font-medium text-gray-700 mb-2">4. 역량 키워드 (복수 선택 가능)</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="성실/책임" class="mr-2 rounded text-blue-600"> 성실/책임</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="정직/윤리" class="mr-2 rounded text-blue-600"> 정직/윤리</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="적응력" class="mr-2 rounded text-blue-600"> 적응력</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="시간관리" class="mr-2 rounded text-blue-600"> 시간관리</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="의사결정" class="mr-2 rounded text-blue-600"> 의사결정</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="자기계발" class="mr-2 rounded text-blue-600"> 자기계발</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="자기주도" class="mr-2 rounded text-blue-600"> 자기주도</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="문제해결" class="mr-2 rounded text-blue-600"> 문제해결</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="창의력" class="mr-2 rounded text-blue-600"> 창의력</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="분석적 사고력" class="mr-2 rounded text-blue-600"> 분석적 사고력</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="실행력" class="mr-2 rounded text-blue-600"> 실행력</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="도전" class="mr-2 rounded text-blue-600"> 도전</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="성공" class="mr-2 rounded text-blue-600"> 성공</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="실패" class="mr-2 rounded text-blue-600"> 실패</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="직무관련" class="mr-2 rounded text-blue-600"> 직무관련</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="기술활용" class="mr-2 rounded text-blue-600"> 기술활용</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="협업" class="mr-2 rounded text-blue-600"> 협업</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="소통" class="mr-2 rounded text-blue-600"> 소통</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="협상" class="mr-2 rounded text-blue-600"> 협상</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="리더십" class="mr-2 rounded text-blue-600"> 리더십</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="팔로워십" class="mr-2 rounded text-blue-600"> 팔로워십</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="기획/전략" class="mr-2 rounded text-blue-600"> 기획/전략</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="글로벌" class="mr-2 rounded text-blue-600"> 글로벌</label>
+                        <label class="flex items-center"><input type="checkbox" name="competencyKeywords" value="고객지향성" class="mr-2 rounded text-blue-600"> 고객지향성</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 bg-blue-50 rounded-xl border border-blue-200">
+                <div class="mb-8 p-4 bg-yellow-50 rounded-lg border border-yellow-200 text-yellow-800 font-bold">
+                    <p>아래 내용은 모두 입력하지 않아도 괜찮습니다. 해당되는 정보만 가급적 자세히/숫자를 활용해 작성하세요.</p>
+                </div>
+
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">5. S (Situation) - 상황</h2>
+                <div class="space-y-4 mb-8">
+                    <div>
+                        <label for="situation-background" class="block text-lg font-medium text-gray-700 mb-2">5-1. 활동 배경</label>
+                        <textarea id="situation-background" name="situation-background" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="이 활동을 하게 된 배경이나 계기는 무엇이었나요?:"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-lg font-medium text-gray-700 mb-2">5-2. 참여 형태</label>
+                        <div class="flex flex-wrap gap-4">
+                            <label class="flex items-center"><input type="radio" name="participationType" value="팀장/리더" class="mr-2 text-blue-600"> 팀장/리더</label>
+                            <label class="flex items-center"><input type="radio" name="participationType" value="팀원" class="mr-2 text-blue-600"> 팀원</label>
+                            <label class="flex items-center"><input type="radio" name="participationType" value="개인 활동" class="mr-2 text-blue-600"> 개인 활동</label>
+                            <label class="flex items-center"><input type="radio" name="participationType" value="멘토" class="mr-2 text-blue-600"> 멘토</label>
+                            <label class="flex items-center"><input type="radio" name="participationType" value="기타" class="mr-2 text-blue-600"> 기타:</label>
+                            <input type="text" id="participationTypeEtc" name="participationTypeEtc" class="p-2 border border-gray-300 rounded-md flex-grow">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="activityScale" class="block text-lg font-medium text-gray-700 mb-2">5-3. 활동 종류 및 규모</label>
+                        <input type="text" id="activityScale" name="activityScale" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="이 활동의 구체적인 종류와 규모를 적어주세요: (예: 4명 팀 프로젝트, 50명 규모 행사, 개인 연구과제 등)">
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">6. T (Task) - 과제/목표</h2>
+                <div class="space-y-4 mb-8">
+                    <div>
+                        <label for="task-goal" class="block text-lg font-medium text-gray-700 mb-2">6-1. 달성해야 할 목표</label>
+                        <textarea id="task-goal" name="task-goal" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="그 상황에서 달성해야 했던 구체적인 목표는 무엇이었나요?"></textarea>
+                    </div>
+                    <div>
+                        <label for="task-problem" class="block text-lg font-medium text-gray-700 mb-2">6-2. 가장 골치아팠던 문제는 무엇이었나요?</label>
+                        <textarea id="task-problem" name="task-problem" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="내게 익숙하지 않았던 일, 달성하기 힘들 거라고 생각한 일은 무엇이었나요?"></textarea>
+                    </div>
+                    <div>
+                        <label for="task-responsibility" class="block text-lg font-medium text-gray-700 mb-2">6-3. 내가 책임지고 끝내야 했던 일</label>
+                        <textarea id="task-responsibility" name="task-responsibility" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="그 상황에서 내가 주 책임자로 끝까지 책임져야 했던 일은 무엇이었나요?"></textarea>
+                    </div>
+                    <div>
+                        <label for="task-time" class="block text-lg font-medium text-gray-700 mb-2">6-4. 내가 가장 많이 시간을 쏟은 일</label>
+                        <textarea id="task-time" name="task-time" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="전체 과제를 100%라고 했을 때, 내가 가장 많은 시간과 노력을 쏟은 일은 무엇이었나요?"></textarea>
+                    </div>
+                    <div>
+                        <label for="task-customer" class="block text-lg font-medium text-gray-700 mb-2">6-5. 주요 고객</label>
+                        <input type="text" id="task-customer" name="task-customer" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="내게 주로 업무를 지시한 사람, 내가 분석해야 했던 대상은 누구였나요?">
+                    </div>
+                    <div>
+                        <label for="task-constraints" class="block text-lg font-medium text-gray-700 mb-2">6-6. 제약사항</label>
+                        <textarea id="task-constraints" name="task-constraints" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="주어진 시간, 예산, 자원의 제약이 있었나요?"></textarea>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">7. A (Action) - 행동</h2>
+                <div class="space-y-4 mb-8">
+                    <div>
+                        <label for="action-first" class="block text-lg font-medium text-gray-700 mb-2">7-1. 첫 번째 행동</label>
+                        <textarea id="action-first" name="action-first" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="처음에 구체적으로 어떤 행동을 했나요?"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-lg font-medium text-gray-700 mb-2">7-2. 도움 요청 방식</label>
+                        <div class="flex flex-wrap gap-4 items-center">
+                            <label class="flex items-center"><input type="radio" name="helpMethod" value="혼자 해결" class="mr-2 text-blue-600"> 혼자 해결</label>
+                            <label class="flex items-center"><input type="radio" name="helpMethod" value="다른 사람에게 도움 요청" class="mr-2 text-blue-600"> 다른 사람에게 도움 요청</label>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="helpDetails" class="block text-lg font-medium text-gray-700 mb-2">도움 요청에 대한 추가 설명을 입력하세요.</label>
+                        <textarea id="helpDetails" name="helpDetails" rows="2" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                    </div>
+                    <div>
+                        <label for="helpSpecifics" class="block text-lg font-medium text-gray-700 mb-2">7-3. 구체적 도움 요청 행동 (도움을 구했다면)</label>
+                        <textarea id="helpSpecifics" name="helpSpecifics" rows="2" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="누구에게, 어떤 방식으로 도움을 요청했나요? (예: 직접 찾아가서 대화 / 전화 / 메신저 / 회의 제안 / 이메일 등)"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-lg font-medium text-gray-700 mb-2">7-4. 정보 탐색 방법</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            <label class="flex items-center"><input type="checkbox" name="infoSearchMethod" value="인터넷 검색" class="mr-2 rounded text-blue-600"> 인터넷 검색</label>
+                            <label class="flex items-center"><input type="checkbox" name="infoSearchMethod" value="유튜브" class="mr-2 rounded text-blue-600"> 유튜브</label>
+                            <label class="flex items-center"><input type="checkbox" name="infoSearchMethod" value="논문/전문서적" class="mr-2 rounded text-blue-600"> 논문/전문서적</label>
+                            <label class="flex items-center"><input type="checkbox" name="infoSearchMethod" value="동료/선배에게 질문" class="mr-2 rounded text-blue-600"> 동료/선배에게 질문</label>
+                            <label class="flex items-center"><input type="checkbox" name="infoSearchMethod" value="전문가 상담" class="mr-2 rounded text-blue-600"> 전문가 상담</label>
+                            <label class="flex items-center"><input type="checkbox" name="infoSearchMethod" value="교수님께 질문" class="mr-2 rounded text-blue-600"> 교수님께 질문</label>
+                            <label class="flex items-center"><input type="checkbox" name="infoSearchMethod" value="기타" class="mr-2 rounded text-blue-600"> 기타:</label>
+                            <input type="text" id="infoSearchMethodEtc" name="infoSearchMethodEtc" class="p-2 border border-gray-300 rounded-md flex-grow">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="infoSearchDetails" class="block text-lg font-medium text-gray-700 mb-2">정보 탐색 방법에 대한 추가 설명을 입력하세요.</label>
+                        <textarea id="infoSearchDetails" name="infoSearchDetails" rows="2" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                    </div>
+                    <div>
+                        <label for="action-collaboration" class="block text-lg font-medium text-gray-700 mb-2">7-5. 소통/협력 행동</label>
+                        <textarea id="action-collaboration" name="action-collaboration" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="팀원이나 관련자들과 어떤 방식으로 소통하고 협력했나요? (예: 정기 회의 / 개별 면담 / 온라인 협업 툴 사용 / 역할 분담 회의 등)"></textarea>
+                    </div>
+                    <div>
+                        <label for="action-problem-solving" class="block text-lg font-medium text-gray-700 mb-2">7-6. 문제 해결을 위한 구체적 행동</label>
+                        <textarea id="action-problem-solving" name="action-problem-solving" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="문제를 해결하기 위해 가장 중요하게 취한 행동은 무엇이었나요?"></textarea>
+                    </div>
+                    <div>
+                        <label for="action-conflict" class="block text-lg font-medium text-gray-700 mb-2">7-7. 갈등이나 어려움 대처 행동</label>
+                        <textarea id="action-conflict" name="action-conflict" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="갈등이나 예상치 못한 어려움이 생겼을 때 어떻게 대처했나요? (예: 직접 대화로 해결 / 중재자 요청 / 대안 방법 모색 / 계획 수정 등)"></textarea>
+                    </div>
+                    <div>
+                        <label for="action-reason" class="block text-lg font-medium text-gray-700 mb-2">7-8. 행동 이유</label>
+                        <textarea id="action-reason" name="action-reason" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="왜 그런 방식으로 행동했나요?"></textarea>
+                    </div>
+                    <div>
+                        <label for="action-tools" class="block text-lg font-medium text-gray-700 mb-2">7-9. 활용한 자원/도구</label>
+                        <textarea id="action-tools" name="action-tools" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="문제해결을 위해 활용한 도구(Word, Excel, R, Photoshop 등)와 장비(CAD, CATIA, 3D프린터 등)는 무엇인가요?"></textarea>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">8. R (Result) - 결과</h2>
+                <div class="space-y-4 mb-8">
+                    <div>
+                        <label for="result-achievement" class="block text-lg font-medium text-gray-700 mb-2">8-1. 목표 달성 여부</label>
+                        <textarea id="result-achievement" name="result-achievement" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="처음에 세운 목표를 달성했나요? 어느 정도 달성했나요?"></textarea>
+                    </div>
+                    <div>
+                        <label for="result-quantitative" class="block text-lg font-medium text-gray-700 mb-2">8-2. 정량적 성과</label>
+                        <textarea id="result-quantitative" name="result-quantitative" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="구체적인 수치나 데이터로 표현할 수 있는 성과가 있나요? (예: 학점 A+ 획득 / 공모전 수상 / 매출 10% 증가 / 참여자 50명 달성 등)"></textarea>
+                    </div>
+                    <div>
+                        <label for="result-qualitative" class="block text-lg font-medium text-gray-700 mb-2">8-3. 정성적 성과</label>
+                        <textarea id="result-qualitative" name="result-qualitative" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="주변 사람들(교수님, 팀원, 상사, 고객 등)의 반응이나 피드백은 어땠나요?"></textarea>
+                    </div>
+                    <div>
+                        <label for="result-contribution" class="block text-lg font-medium text-gray-700 mb-2">8-4. 개인 기여도</label>
+                        <textarea id="result-contribution" name="result-contribution" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="전체 성과에서 당신의 기여도는 몇 %라고 생각하나요? 그 이유는?"></textarea>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">9. L (Learning) - 배움</h2>
+                <div class="space-y-4 mb-8">
+                    <div>
+                        <label for="learning-core" class="block text-lg font-medium text-gray-700 mb-2">9-1. 핵심 배움</label>
+                        <textarea id="learning-core" name="learning-core" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="그 경험을 통해 가장 크게 배운 점은 무엇인가요?"></textarea>
+                    </div>
+                    <div>
+                        <label for="learning-growth" class="block text-lg font-medium text-gray-700 mb-2">9-2. 개인 성장</label>
+                        <textarea id="learning-growth" name="learning-growth" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="개인적으로 어떤 부분에서 성장했다고 생각하나요?"></textarea>
+                    </div>
+                    <div>
+                        <label for="learning-future" class="block text-lg font-medium text-gray-700 mb-2">9-3. 미래 적용</label>
+                        <textarea id="learning-future" name="learning-future" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="비슷한 상황이 다시 온다면 어떻게 다르게 접근할 것인가요?"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-center mt-8">
+                <button type="button" onclick="generateAllResults()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-12 rounded-full text-xl shadow-lg transform hover:scale-105 transition-transform duration-200">
+                    저장 및 결과 생성
+                </button>
+            </div>
+        </form>
+
+        <div id="results-area" class="mt-12 space-y-8 hidden">
+            <div class="p-6 bg-green-50 rounded-xl border border-green-200">
+                <h2 class="text-2xl font-bold text-green-800 mb-4">1. AI 자소서 프롬프트</h2>
+                <div id="prompt-output" class="p-4 bg-white border border-gray-300 rounded-md whitespace-pre-wrap text-sm text-gray-800 font-mono"></div>
+                <button onclick="copyToClipboard('prompt-output')" class="mt-4 bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition">프롬프트 복사</button>
+            </div>
+
+            <div class="p-6 bg-orange-50 rounded-xl border border-orange-200 text-center">
+                <h2 class="text-2xl font-bold text-orange-800 mb-4">2. 에피소드 정리 엑셀</h2>
+                <button onclick="downloadExcel()" class="bg-orange-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-orange-700 shadow-md">
+                    Excel 파일 다운로드 (.xlsx)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let finalExcelRow = {};
+
+        // 기간 계산 함수 (1년 3개월 n일)
+        function calculateDurationText(periodStr) {
+            try {
+                const dates = periodStr.split('~').map(d => new Date(d.trim().replace(/\./g, '-')));
+                if (dates.length !== 2 || isNaN(dates[0]) || isNaN(dates[1])) throw Error();
+                const diffTime = Math.abs(dates[1] - dates[0]) + (1000 * 60 * 60 * 24);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                if (diffDays >= 365) return `${Math.floor(diffDays / 365)}년 ${Math.floor((diffDays % 365) / 30)}개월 ${diffDays % 30}일`;
+                if (diffDays >= 30) return `${Math.floor(diffDays / 30)}개월 ${diffDays % 30}일`;
+                return `${diffDays}일`;
+            } catch (e) { return "xx.xx.xx~xx.xx.xx(x일)"; }
+        }
+
+        function generateAllResults() {
+            const form = document.getElementById('starl-form');
+            const data = new FormData(form);
+            const job = data.get('targetJob') || '미정';
+            const period = data.get('activityPeriod') || '';
+            const types = Array.from(form.querySelectorAll('input[name="activityType"]:checked')).map(el => el.value);
+            const keywords = Array.from(form.querySelectorAll('input[name="competencyKeywords"]:checked')).map(el => el.value);
+
+            // 1. 프롬프트 생성
+            let prompt = `당신은 10년 경력의 베테랑 취업 컨설턴트입니다. 아래 STARL 경험 정보를 바탕으로 [${job}] 직무 지원용 자기소개서를 작성해주세요.\n\n`;
+            data.forEach((val, key) => { if(val && key !== 'targetJob') prompt += `[${key}]: ${val}\n`; });
+            document.getElementById('prompt-output').textContent = prompt;
+
+            // 2. 직무연계 판별 로직
+            let jobLink = 'X';
+            if (job !== '미정') {
+                jobLink = (keywords.includes('직무관련') || keywords.includes('기술활용')) ? 'O' : '△';
+            }
+
+            // 3. 엑셀 데이터 매칭 (요청하신 12개 카테고리 준수)
+            finalExcelRow = {
+                "학년": "N/A",
+                "분류": types[0] || "기타",
+                "활동명": data.get('activityName') || "",
+                "활동기간": period ? `${period}(${calculateDurationText(period)})` : "'26.xx.xx~26.xx.xx(x일)",
+                "활동내용(역할)": `[참여] ${data.get('participationType') || ''}\n[역할] ${data.get('task-responsibility') || ''}`,
+                "상황에 대한 설명(문제,이슈)": `[배경] ${data.get('situation-background') || ''}\n[이슈] ${data.get('task-problem') || ''}`,
+                "나의 행동 및 역할(구체적, 단계적)": `[행동] ${data.get('action-problem-solving') || ''}\n[도구] ${data.get('action-tools') || ''}`,
+                "직무연계": jobLink,
+                "결과": data.get('result-achievement') || "요약 필요",
+                "정량 성과": data.get('result-quantitative') || "데이터 없음",
+                "정성 성과": `[피드백] ${data.get('result-qualitative') || ''}\n[배움] ${data.get('learning-core') || ''}`,
+                "관련 역량": keywords.join(', ')
+            };
+
+            document.getElementById('results-area').classList.remove('hidden');
+            window.scrollTo({ top: document.getElementById('results-area').offsetTop, behavior: 'smooth' });
+        }
+
+        function downloadExcel() {
+            const ws = XLSX.utils.json_to_sheet([finalExcelRow]);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "에피소드_정리");
+            XLSX.writeFile(wb, `STARL_정리_${finalExcelRow["활동명"] || '파일'}.xlsx`);
+        }
+
+        function copyToClipboard(id) {
+            navigator.clipboard.writeText(document.getElementById(id).textContent);
+            alert('프롬프트가 복사되었습니다.');
+        }
+    </script>
+</body>
+</html>
